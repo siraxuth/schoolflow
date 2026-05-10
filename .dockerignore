@@ -1,0 +1,17 @@
+node_modules
+.next
+dist
+.expo
+.turbo
+coverage
+*.log
+.env
+.env.local
+.env.*.local
+bun.lockb.bak
+.git
+.gitignore
+**/.DS_Store
+docs
+README.md
+DEPLOY.md

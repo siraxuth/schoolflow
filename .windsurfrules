@@ -1,0 +1,32 @@
+## SchoolFlow Project Rules
+
+Project: Real-time school bus tracking SaaS. Bun workspace monorepo.
+
+### Apps
+- apps/web-dashboard → Next.js 16 App Router, port 3000
+- apps/backend-api → ElysiaJS + Bun runtime, port 3001
+- apps/mobile-driver → Expo SDK 53, NativeWind 4
+
+### Packages (import via @schoolflow/*)
+- @schoolflow/ui — design system: Button, Card, StatCard, StatusBadge, PageContainer, SectionHeader, cn()
+- @schoolflow/database — Drizzle ORM client + schema (users/schools/buses/drivers/routes/students)
+- @schoolflow/types — Bus, Driver, Student, Route, Notification, ApiResponse<T>
+- @schoolflow/configs — tsconfig presets + tailwind preset
+
+### Strict TypeScript
+No any. No inline styles. No relative cross-package imports.
+
+### Design System
+Colors: primary=#2563EB success=#10B981 danger=#EF4444 amber=#F59E0B
+Radius: 12px. Fonts: Kanit (display) + Inter (body). Dark mode: class strategy.
+
+### API Contract
+All responses: { data: T } or { data: T, message: string }
+Env vars via env object from apps/backend-api/src/config/env.ts
+
+### Code Style
+- Next.js: server components default, 'use client' only for interactivity
+- Elysia: modular route files, Zod validation on all body/params
+- Zod: validate all external input (forms, API params, env)
+- cn(): always use for Tailwind class merging
+- No comments unless WHY is a non-obvious constraint

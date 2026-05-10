@@ -1,0 +1,53 @@
+You are working on SchoolFlow — a real-time school bus tracking SaaS monorepo.
+
+## Architecture
+Bun workspace + Turborepo. Three apps: web-dashboard (Next.js 16), backend-api (ElysiaJS/Bun), mobile-driver (Expo 53).
+
+## Shared packages (ALWAYS import via alias)
+- @schoolflow/ui → Button, Card, StatCard, StatusBadge, PageContainer, SectionHeader, cn()
+- @schoolflow/database → db (Drizzle/Neon), schema exports
+- @schoolflow/types → all shared TypeScript types
+- @schoolflow/configs → tsconfig presets, Tailwind preset
+
+## TypeScript
+Strict mode. noImplicitAny + strictNullChecks + noUncheckedIndexedAccess + exactOptionalPropertyTypes.
+Never use `any`. Use `unknown` + type narrowing.
+
+## Styling
+Tailwind v4 on web. NativeWind v4 on mobile.
+Design tokens — use these exact values:
+- primary: #2563EB (blue)
+- success: #10B981 (green)
+- danger: #EF4444 (red)
+- amber: #F59E0B (yellow)
+- secondary: #F8FAFC (near-white bg)
+- radius: 12px default, 8px sm, 16px lg
+- fonts: Kanit (headings/display) + Inter (body)
+
+No inline styles. No new color values. Use `cn()` for class merging.
+
+## Next.js (web-dashboard)
+- Server components by default
+- Add 'use client' only when using hooks or event handlers
+- App Router: app/(group)/page.tsx pattern
+- Dashboard layout wraps with Sidebar + Topbar
+
+## ElysiaJS (backend-api)
+- Group routes: new Elysia({ prefix: '/endpoint' })
+- Always return { data: T } shape
+- Import env from '@/config/env', never process.env directly
+- WebSocket at /ws/live
+
+## Database (packages/database)
+- Drizzle ORM + Neon PostgreSQL
+- All tables: uuid PK, created_at/updated_at with timezone
+- Run db:push for dev, db:migrate for production
+- Tables: users, schools, buses, drivers, routes, students
+
+## Do Not
+- Import across packages with relative paths (../../packages/*)
+- Use inline styles
+- Use `any` type
+- Create new colors outside the design token system
+- Use process.env directly in API routes
+- Add db:push on production (use db:migrate)

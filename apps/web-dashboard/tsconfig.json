@@ -1,0 +1,15 @@
+{
+  "extends": "@schoolflow/configs/typescript/nextjs",
+  "compilerOptions": {
+    "outDir": "./dist",
+    "rootDir": ".",
+    "paths": {
+      "@/*": ["./*"],
+      "@schoolflow/ui": ["../../packages/ui/src/index.ts"],
+      "@schoolflow/types": ["../../packages/types/src/index.ts"],
+      "@schoolflow/database": ["../../packages/database/src/index.ts"]
+    }
+  },
+  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
+  "exclude": ["node_modules"]
+}

@@ -1,0 +1,6 @@
+{
+  "framework": "nextjs",
+  "buildCommand": "cd ../.. && bun run build --filter web-dashboard",
+  "installCommand": "bun install",
+  "outputDirectory": ".next"
+}

@@ -1,0 +1,15 @@
+{
+  "name": "@schoolflow/configs",
+  "version": "0.0.0",
+  "private": true,
+  "exports": {
+    "./typescript/base": "./tsconfig/base.json",
+    "./typescript/nextjs": "./tsconfig/nextjs.json",
+    "./typescript/react-native": "./tsconfig/react-native.json",
+    "./typescript/bun": "./tsconfig/bun.json",
+    "./tailwind": "./tailwind/preset.ts"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.3"
+  }
+}

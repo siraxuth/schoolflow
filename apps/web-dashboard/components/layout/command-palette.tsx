@@ -39,7 +39,7 @@ export function CommandPalette() {
       }
     }
     document.addEventListener('keydown', down)
-    return () => document.removeEventListener('keydown', down)
+    return () => { document.removeEventListener('keydown', down) }
   }, [])
 
   function navigate(href: string) {
@@ -55,7 +55,7 @@ export function CommandPalette() {
         {commands.map((group) => (
           <CommandGroup key={group.group} heading={group.group}>
             {group.items.map(({ icon: Icon, label, href }) => (
-              <CommandItem key={href} onSelect={() => navigate(href)}>
+              <CommandItem key={href} onSelect={() => { navigate(href) }}>
                 <Icon className="mr-2 h-4 w-4" />
                 {label}
               </CommandItem>

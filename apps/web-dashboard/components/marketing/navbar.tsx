@@ -49,7 +49,7 @@ export function MarketingNav() {
         </div>
 
         <button
-          onClick={() => setOpen(!open)}
+          onClick={() => { setOpen(!open) }}
           className="rounded-md p-2 text-slate-400 hover:text-white md:hidden"
         >
           {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -67,7 +67,7 @@ export function MarketingNav() {
               <Link
                 key={href}
                 href={href}
-                onClick={() => setOpen(false)}
+                onClick={() => { setOpen(false) }}
                 className="text-sm font-medium text-slate-400"
               >
                 {label}

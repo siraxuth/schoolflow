@@ -25,6 +25,7 @@ export default tseslint.config(
       "**/dist/**",
       "**/.expo/**",
       "**/drizzle/**",
+      "**/components/ui/**",
     ],
   },
 )

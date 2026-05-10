@@ -11,7 +11,7 @@ export function Topbar() {
   const { theme, setTheme } = useTheme()
   const [mounted, setMounted] = useState(false)
 
-  useEffect(() => setMounted(true), [])
+  useEffect(() => { setMounted(true) }, [])
 
   return (
     <>
@@ -37,7 +37,7 @@ export function Topbar() {
             <Button
               variant="ghost"
               size="icon"
-              onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+              onClick={() => { setTheme(theme === 'dark' ? 'light' : 'dark') }}
               aria-label="Toggle theme"
             >
               {theme === 'dark' ? (

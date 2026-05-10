@@ -1,18 +1,18 @@
 'use client'
 
 import { Button } from '@schoolflow/ui'
-import { motion } from 'framer-motion'
+import { type Variants, motion } from 'framer-motion'
 import { ArrowRight, Play } from 'lucide-react'
 import Link from 'next/link'
 
-const container = {
+const container: Variants = {
   hidden: { opacity: 0 },
   show: { opacity: 1, transition: { staggerChildren: 0.12, delayChildren: 0.1 } },
 }
 
-const item = {
+const item: Variants = {
   hidden: { opacity: 0, y: 20 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] } },
+  show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] as [number, number, number, number] } },
 }
 
 export function HeroSection() {
@@ -28,7 +28,7 @@ export function HeroSection() {
       />
 
       {/* Glow */}
-      <div className="absolute top-1/3 left-1/2 h-[500px] w-[700px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/10 blur-[120px]" />
+      <div className="absolute top-1/3 left-1/2 h-125 w-175 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/10 blur-[120px]" />
 
       <motion.div
         variants={container}
@@ -51,7 +51,7 @@ export function HeroSection() {
         >
           ระบบติดตามรถรับส่ง
           <br />
-          <span className="bg-gradient-to-r from-primary to-blue-400 bg-clip-text text-transparent">
+          <span className="bg-linear-to-r from-primary to-blue-400 bg-clip-text text-transparent">
             รู้ทุกเที่ยว ในเวลาจริง
           </span>
         </motion.h1>
@@ -158,7 +158,7 @@ export function HeroSection() {
       </motion.div>
 
       {/* Bottom fade */}
-      <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-slate-950 to-transparent" />
+      <div className="absolute inset-x-0 bottom-0 h-32 bg-linear-to-t from-slate-950 to-transparent" />
     </section>
   )
 }
